@@ -1,0 +1,674 @@
+/* =========================================================
+   DocuOne スタイルシート
+   - 画面表示用のデザイン
+   - 印刷用（A4）のレイアウト（ファイル末尾の @media print）
+   ========================================================= */
+
+/* ----- 共通の色・変数 ----- */
+:root {
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  --color-border: #d1d5db;
+  --color-bg: #f3f4f6;
+  --color-card: #ffffff;
+  --color-warn: #dc2626;
+  --font-base: "Yu Gothic UI", "Yu Gothic", "Meiryo", "Hiragino Sans", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* hidden 属性のついた要素は、display の指定があっても必ず隠す */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+/* ----- ヘッダー ----- */
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  background: var(--color-card);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.app-logo {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--color-primary);
+}
+
+.app-tagline {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  flex: 1;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-link {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.header-link:hover {
+  text-decoration: underline;
+}
+
+/* ----- ボタン ----- */
+.btn {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+a.btn {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+}
+
+.btn-secondary {
+  background: #e5e7eb;
+  color: var(--color-text);
+  margin-top: 8px;
+}
+
+.btn-secondary:hover {
+  background: #d1d5db;
+}
+
+.btn-outline {
+  background: #fff;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.btn-outline:hover {
+  background: #eff6ff;
+}
+
+.btn-text {
+  background: transparent;
+  color: var(--color-muted);
+  text-decoration: underline;
+  padding: 8px 4px;
+}
+
+.btn-text:hover {
+  color: var(--color-text);
+}
+
+.btn-delete {
+  background: transparent;
+  color: var(--color-muted);
+  padding: 4px 8px;
+}
+
+.btn-delete:hover {
+  color: var(--color-warn);
+}
+
+/* ----- 2カラムのレイアウト（左：入力、右：プレビュー） ----- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(360px, 480px) 1fr;
+  gap: 24px;
+  padding: 24px;
+  align-items: start;
+}
+
+/* ----- 入力フォーム ----- */
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 12px 16px 16px;
+  margin: 0 0 16px;
+}
+
+.card legend {
+  font-weight: bold;
+  padding: 0 4px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  flex: 1;
+}
+
+.field-row {
+  display: flex;
+  gap: 12px;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 6px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--color-primary);
+  border-color: transparent;
+}
+
+.hint {
+  color: var(--color-warn);
+  font-size: 0.8rem;
+}
+
+.doc-type-group {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.doc-type {
+  flex: 1;
+  text-align: center;
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ラジオボタン（○）には共通の「横幅いっぱい」やフォーカス枠を当てない */
+.doc-type input[type="radio"] {
+  width: auto;
+  padding: 0;
+  margin: 0 4px 0 0;
+  outline: none;
+}
+
+/* キーボード（Tabキー）で操作したときだけ、外枠に青い線を出す */
+.doc-type:has(input:focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 明細の入力行（品名・数量・単位・単価・税率・削除） */
+.items-header,
+.item-row {
+  display: grid;
+  grid-template-columns: 3fr 1.1fr 1fr 1.6fr 1.3fr auto;
+  gap: 4px;
+  align-items: center;
+}
+
+.items-header {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  margin-top: 8px;
+}
+
+.item-row {
+  margin-top: 4px;
+}
+
+.item-row input,
+.item-row select {
+  padding: 4px 6px;
+  font-size: 0.9rem;
+}
+
+/* 明細の下：品目の選択欄と「空の行を追加」ボタン */
+.item-add-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.item-add-row select {
+  flex: 1;
+}
+
+.item-add-row .btn {
+  margin-top: 0;
+  white-space: nowrap;
+}
+
+/* ----- 登録データの編集画面（ダイアログ） ----- */
+.master-dialog {
+  width: min(720px, 92vw);
+  max-height: 86vh;
+  border: none;
+  border-radius: 10px;
+  padding: 20px 24px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  color: var(--color-text);
+}
+
+.master-dialog::backdrop {
+  background: rgba(17, 24, 39, 0.45);
+}
+
+.dialog-title {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 12px;
+}
+
+.tab {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 8px 16px;
+  cursor: pointer;
+  color: var(--color-muted);
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+}
+
+.tab.is-active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+  font-weight: bold;
+}
+
+.dialog-note {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.master-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.master-table th {
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: normal;
+  color: var(--color-muted);
+  padding: 0 4px 4px;
+}
+
+.master-table td {
+  padding: 2px 4px;
+}
+
+.master-table input,
+.master-table select {
+  padding: 4px 6px;
+  font-size: 0.9rem;
+}
+
+.w-unit { width: 80px; }
+.w-price { width: 110px; }
+.w-rate { width: 80px; }
+.w-del { width: 40px; }
+
+.dialog-message {
+  min-height: 1.2em;
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  color: var(--color-primary);
+}
+
+.dialog-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.dialog-footer .btn {
+  margin-top: 0;
+}
+
+.spacer {
+  flex: 1;
+}
+
+/* ----- 使い方ページ（help.html） ----- */
+.help-page {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 24px;
+  line-height: 1.8;
+}
+
+.help-section {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 16px 24px;
+  margin-bottom: 16px;
+}
+
+.help-section h2 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  color: var(--color-primary);
+}
+
+.help-section h3 {
+  margin: 16px 0 4px;
+  font-size: 1rem;
+}
+
+.help-section p,
+.help-section ul,
+.help-section ol {
+  margin: 0 0 8px;
+}
+
+.help-toc a {
+  color: var(--color-primary);
+}
+
+.help-note {
+  background: #fffbeb;
+  border-left: 4px solid #f59e0b;
+  padding: 8px 12px;
+  margin: 8px 0;
+}
+
+.help-section code,
+.help-section kbd {
+  background: #f3f4f6;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 0 4px;
+  font-family: inherit;
+}
+
+/* ----- 書類プレビュー（A4用紙） ----- */
+.preview-wrap {
+  overflow-x: auto;
+  position: sticky;
+  top: 80px;
+}
+
+.paper {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 18mm 16mm;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  font-size: 10pt;
+  line-height: 1.6;
+}
+
+.paper p {
+  margin: 0;
+}
+
+.pv-title {
+  text-align: center;
+  font-size: 20pt;
+  letter-spacing: 0.5em;
+  margin: 0 0 8mm;
+  padding-bottom: 2mm;
+  border-bottom: 2px solid var(--color-text);
+}
+
+.pv-meta {
+  margin: 0 0 6mm auto;
+  width: 65mm;
+}
+
+.pv-meta div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.pv-meta dt {
+  color: var(--color-muted);
+}
+
+.pv-meta dd {
+  margin: 0;
+}
+
+.pv-parties {
+  display: flex;
+  justify-content: space-between;
+  gap: 10mm;
+  margin-bottom: 6mm;
+}
+
+.pv-client {
+  flex: 1;
+}
+
+.pv-client-name {
+  font-size: 14pt;
+  font-weight: bold;
+  border-bottom: 1px solid var(--color-text);
+  padding-bottom: 1mm;
+  margin-bottom: 2mm !important;
+}
+
+.pv-subject {
+  margin-top: 3mm !important;
+}
+
+.pv-issuer {
+  width: 65mm;
+}
+
+.pv-my-company {
+  font-weight: bold;
+  font-size: 11pt;
+}
+
+.pv-lead {
+  margin-bottom: 3mm !important;
+}
+
+.pv-total-box {
+  display: flex;
+  align-items: baseline;
+  gap: 4mm;
+  width: 100mm;
+  padding: 2mm 4mm;
+  border-bottom: 2px solid var(--color-text);
+  margin-bottom: 6mm;
+}
+
+.pv-total-box strong {
+  font-size: 18pt;
+}
+
+.pv-tax-included {
+  font-size: 9pt;
+  color: var(--color-muted);
+}
+
+/* 明細表 */
+.pv-items {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.pv-items th,
+.pv-items td {
+  border: 1px solid #9ca3af;
+  padding: 1.5mm 2mm;
+}
+
+.pv-items th {
+  background: #e5e7eb;
+  font-weight: normal;
+}
+
+.pv-items td.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.pv-items td.center {
+  text-align: center;
+}
+
+.col-name { width: auto; }
+.col-qty { width: 15mm; }
+.col-unit { width: 15mm; }
+.col-price { width: 28mm; }
+.col-amount { width: 30mm; }
+
+/* 小計・消費税・合計の表 */
+.pv-summary {
+  width: 90mm;
+  margin: 3mm 0 0 auto;
+  border-collapse: collapse;
+}
+
+.pv-summary th,
+.pv-summary td {
+  border: 1px solid #9ca3af;
+  padding: 1.5mm 2mm;
+}
+
+.pv-summary th {
+  background: #f3f4f6;
+  font-weight: normal;
+  text-align: left;
+}
+
+.pv-summary td {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.pv-summary tr.total th,
+.pv-summary tr.total td {
+  font-weight: bold;
+  background: #e5e7eb;
+}
+
+.pv-small {
+  text-align: right;
+  font-size: 8pt;
+  color: var(--color-muted);
+  margin-top: 1mm !important;
+}
+
+.pv-box {
+  margin-top: 6mm;
+  border: 1px solid #9ca3af;
+  padding: 2mm 3mm;
+}
+
+.pv-box h3 {
+  margin: 0 0 1mm;
+  font-size: 10pt;
+}
+
+/* 改行を含む入力（振込先・備考）をそのまま表示する */
+#pv-bank,
+#pv-notes {
+  white-space: pre-wrap;
+}
+
+/* ----- 画面が狭いとき（タブレット・スマホ）は縦並び ----- */
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-wrap {
+    position: static;
+  }
+}
+
+/* =========================================================
+   印刷用（A4）：入力フォームとヘッダーを隠し、書類だけを印刷
+   ========================================================= */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .app-header,
+  .editor,
+  .master-dialog {
+    display: none !important;
+  }
+
+  .layout {
+    display: block;
+    padding: 0;
+  }
+
+  .preview-wrap {
+    position: static;
+    overflow: visible;
+  }
+
+  .paper {
+    box-shadow: none;
+    margin: 0;
+  }
+
+  /* 表の背景色も印刷されるようにする */
+  .paper * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .pv-items tr {
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>使い方 - DocuOne</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1 class="app-logo">DocuOne</h1>
+    <p class="app-tagline">使い方</p>
+    <nav class="header-nav">
+      <a href="index.html" class="btn btn-primary">アプリに戻る</a>
+    </nav>
+  </header>
+
+  <main class="help-page">
+    <section class="help-section">
+      <h2>DocuOne でできること</h2>
+      <p>見積書・納品書・請求書を、ひとつの画面で作成できます。入力した内容はすぐに右側の書類プレビューに反映され、そのまま印刷や PDF 保存ができます。インストールは不要で、ブラウザだけで動きます。</p>
+      <ol class="help-toc">
+        <li><a href="#step-type">書類の種類を選ぶ</a></li>
+        <li><a href="#step-basic">基本情報・宛先・自社情報を入力する</a></li>
+        <li><a href="#step-items">明細を入力する</a></li>
+        <li><a href="#step-print">印刷・PDF 保存する</a></li>
+        <li><a href="#master">登録データ（品目・取引先）を使う</a></li>
+        <li><a href="#calc">金額の計算ルール</a></li>
+        <li><a href="#notice">データの保存についての注意</a></li>
+      </ol>
+    </section>
+
+    <section class="help-section" id="step-type">
+      <h2>1. 書類の種類を選ぶ</h2>
+      <p>画面左上の「見積書」「納品書」「請求書」から作りたい書類を選びます。書類に合わせて、タイトル・日付の名前（見積日・納品日・請求日）・文言が自動で切り替わります。</p>
+      <ul>
+        <li>見積書：「有効期限」を入力できます。</li>
+        <li>請求書：「お支払期限」と「お振込先」を入力できます。</li>
+      </ul>
+      <p>途中で書類の種類を切り替えても、入力した内容はそのまま残ります。</p>
+    </section>
+
+    <section class="help-section" id="step-basic">
+      <h2>2. 基本情報・宛先・自社情報を入力する</h2>
+      <h3>基本情報</h3>
+      <p>発行日（初期値は今日）、書類番号、件名を入力します。</p>
+      <h3>宛先</h3>
+      <p>「登録済みの取引先から選ぶ」で取引先を選ぶと、会社名と担当者名が自動で入力されます。直接入力することもできます。</p>
+      <p>担当者名を入力すると「〇〇 様」、空欄のときは会社名に「御中」がつきます。</p>
+      <h3>自社情報</h3>
+      <p>会社名・住所・電話番号と、インボイス制度の登録番号を入力します。登録番号は「T」＋13桁の数字です。形式が違うと、入力欄の下にお知らせが表示されます。</p>
+    </section>
+
+    <section class="help-section" id="step-items">
+      <h2>3. 明細を入力する</h2>
+      <p>品名・数量・単位・単価・税率を入力します。<strong>単価は税抜</strong>で入力してください。</p>
+      <ul>
+        <li><strong>登録済みの品目から追加</strong>：選ぶと、品名・単位・単価・税率が入った行が追加されます。何も入力していない行しかないときは、その行が置き換わります。</li>
+        <li><strong>＋ 空の行を追加</strong>：何も入っていない行を追加します。</li>
+        <li><strong>✕</strong>：その行を削除します（最後の1行は削除できません）。</li>
+        <li><strong>税率</strong>：食品など軽減税率の品目は「8%」を選びます。書類では品名の後ろに「※」がつきます。</li>
+      </ul>
+    </section>
+
+    <section class="help-section" id="step-print">
+      <h2>4. 印刷・PDF 保存する</h2>
+      <ol>
+        <li>画面右上の「印刷・PDF保存」ボタンを押します。</li>
+        <li>印刷画面が開いたら、プリンターを選んで印刷します。</li>
+        <li>PDF にしたいときは、送信先（プリンター）で「PDF に保存」または「Microsoft Print to PDF」を選びます。</li>
+      </ol>
+      <p>入力フォームは印刷されず、右側の書類だけが A4 サイズで印刷されます。</p>
+      <p class="help-note">表の背景色が印刷されないときは、印刷画面の「詳細設定」で「背景のグラフィック」にチェックを入れてください。</p>
+    </section>
+
+    <section class="help-section" id="master">
+      <h2>5. 登録データ（品目・取引先）を使う</h2>
+      <p>よく使う品目と取引先を登録しておくと、選ぶだけで入力できます。初めて使うときは、サンプルのデータが入っています。</p>
+      <h3>登録・編集のしかた</h3>
+      <ol>
+        <li>画面右上の「登録データ」ボタンを押します。</li>
+        <li>「品目」「取引先」のタブを切り替えて、内容を直接書き換えます。</li>
+        <li>「＋ 品目を追加」「＋ 取引先を追加」で行を増やし、「✕」で削除します。</li>
+        <li>最後に「保存」を押すと確定します。「キャンセル」を押すと、変更は取り消されます。</li>
+      </ol>
+      <ul>
+        <li>品名・会社名が空欄の行は、保存時に自動で取り除かれます。</li>
+        <li>「初期データに戻す」を押すとサンプルの内容に戻ります。この操作も「保存」を押すまでは確定しません。</li>
+      </ul>
+    </section>
+
+    <section class="help-section" id="calc">
+      <h2>6. 金額の計算ルール</h2>
+      <ul>
+        <li>明細の金額 ＝ 数量 × 単価（1円未満は切り捨て）</li>
+        <li>消費税は、インボイス制度のルールに合わせて<strong>税率（10% / 8%）ごとに合計してから</strong>計算し、1円未満を切り捨てます。</li>
+        <li>合計（税込）＝ 小計（税抜）＋ 税率ごとの消費税</li>
+      </ul>
+    </section>
+
+    <section class="help-section" id="notice">
+      <h2>7. データの保存についての注意</h2>
+      <ul>
+        <li>登録データは、お使いのブラウザの中に保存されます。インターネット上には送信されません。</li>
+        <li>別のパソコンや別のブラウザとは共有されません。</li>
+        <li>ブラウザの「閲覧データの削除」でサイトのデータを消すと、登録データも消えることがあります。</li>
+      </ul>
+      <p class="help-note">作成中の書類（宛先や明細の入力内容）は、現在のバージョンでは保存されません。ページを閉じる前に、印刷または PDF 保存をしてください。書類の履歴保存は次のバージョンで対応予定です。</p>
+    </section>
+  </main>
+</body>
+</html>

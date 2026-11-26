@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DocuOne - 見積書・納品書・請求書作成アプリ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===== ヘッダー ===== -->
+  <header class="app-header">
+    <h1 class="app-logo">DocuOne</h1>
+    <p class="app-tagline">見積書・納品書・請求書を、ひとつのアプリで。</p>
+    <nav class="header-nav">
+      <a href="help.html" class="header-link">使い方</a>
+      <button type="button" id="master-button" class="btn btn-outline">登録データ</button>
+      <button type="button" id="print-button" class="btn btn-primary">印刷・PDF保存</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <!-- ===== 左側：入力フォーム ===== -->
+    <section class="editor" aria-label="入力フォーム">
+
+      <!-- 書類の種類 -->
+      <fieldset class="card">
+        <legend>書類の種類</legend>
+        <div class="doc-type-group">
+          <label class="doc-type"><input type="radio" name="docType" value="estimate" checked> 見積書</label>
+          <label class="doc-type"><input type="radio" name="docType" value="delivery"> 納品書</label>
+          <label class="doc-type"><input type="radio" name="docType" value="invoice"> 請求書</label>
+        </div>
+      </fieldset>
+
+      <!-- 書類の基本情報 -->
+      <fieldset class="card">
+        <legend>基本情報</legend>
+        <div class="field-row">
+          <label class="field">
+            <span id="label-issue-date">発行日</span>
+            <input type="date" id="issueDate">
+          </label>
+          <label class="field">
+            <span id="label-doc-number">書類番号</span>
+            <input type="text" id="docNumber" placeholder="例：2026-001">
+          </label>
+        </div>
+        <label class="field" id="field-extra-date">
+          <span id="label-extra-date">有効期限</span>
+          <input type="date" id="extraDate">
+        </label>
+        <label class="field">
+          <span>件名</span>
+          <input type="text" id="subject" placeholder="例：ホームページ制作費">
+        </label>
+      </fieldset>
+
+      <!-- 宛先 -->
+      <fieldset class="card">
+        <legend>宛先</legend>
+        <label class="field">
+          <span>登録済みの取引先から選ぶ</span>
+          <select id="client-select">
+            <option value="">選択してください</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>会社名</span>
+          <input type="text" id="clientName" placeholder="例：株式会社サンプル">
+        </label>
+        <label class="field">
+          <span>担当者名（任意）</span>
+          <input type="text" id="clientPerson" placeholder="例：山田 太郎">
+        </label>
+      </fieldset>
+
+      <!-- 自社情報 -->
+      <fieldset class="card">
+        <legend>自社情報</legend>
+        <label class="field">
+          <span>会社名・屋号</span>
+          <input type="text" id="myCompany" placeholder="例：DocuOne事務所">
+        </label>
+        <label class="field">
+          <span>住所</span>
+          <input type="text" id="myAddress" placeholder="例：東京都千代田区1-2-3">
+        </label>
+        <label class="field">
+          <span>電話番号</span>
+          <input type="tel" id="myTel" placeholder="例：03-1234-5678">
+        </label>
+        <label class="field">
+          <span>登録番号（インボイス）</span>
+          <input type="text" id="regNumber" placeholder="例：T1234567890123">
+          <small id="regNumber-hint" class="hint" hidden>「T」＋13桁の数字で入力してください。</small>
+        </label>
+      </fieldset>
+
+      <!-- 明細 -->
+      <fieldset class="card">
+        <legend>明細（金額はすべて税抜）</legend>
+        <div class="items-header" aria-hidden="true">
+          <span>品名</span><span>数量</span><span>単位</span><span>単価</span><span>税率</span><span></span>
+        </div>
+        <div id="item-list"></div>
+        <div class="item-add-row">
+          <select id="product-select" aria-label="登録済みの品目から追加">
+            <option value="">登録済みの品目から追加…</option>
+          </select>
+          <button type="button" id="add-item-button" class="btn btn-secondary">＋ 空の行を追加</button>
+        </div>
+      </fieldset>
+
+      <!-- 振込先（請求書のみ） -->
+      <fieldset class="card" id="field-bank">
+        <legend>お振込先</legend>
+        <label class="field">
+          <textarea id="bankInfo" rows="2" placeholder="例：〇〇銀行 △△支店 普通 1234567 ドキュワン（カ"></textarea>
+        </label>
+      </fieldset>
+
+      <!-- 備考 -->
+      <fieldset class="card">
+        <legend>備考</legend>
+        <label class="field">
+          <textarea id="notes" rows="3" placeholder="例：お支払いは銀行振込にてお願いいたします。"></textarea>
+        </label>
+      </fieldset>
+    </section>
+
+    <!-- ===== 右側：書類プレビュー（印刷されるのはこの部分） ===== -->
+    <section class="preview-wrap" aria-label="書類プレビュー">
+      <article id="paper" class="paper">
+        <h2 id="pv-title" class="pv-title">御見積書</h2>
+
+        <dl class="pv-meta">
+          <div><dt id="pv-number-label">見積番号</dt><dd id="pv-number"></dd></div>
+          <div><dt id="pv-date-label">見積日</dt><dd id="pv-date"></dd></div>
+          <div id="pv-extra-row"><dt id="pv-extra-label">有効期限</dt><dd id="pv-extra"></dd></div>
+        </dl>
+
+        <div class="pv-parties">
+          <div class="pv-client">
+            <p id="pv-client-name" class="pv-client-name"></p>
+            <p id="pv-client-person"></p>
+            <p class="pv-subject">件名：<span id="pv-subject"></span></p>
+          </div>
+          <div class="pv-issuer">
+            <p id="pv-my-company" class="pv-my-company"></p>
+            <p id="pv-my-address"></p>
+            <p id="pv-my-tel"></p>
+            <p id="pv-reg-number"></p>
+          </div>
+        </div>
+
+        <p id="pv-lead" class="pv-lead">下記の通りお見積り申し上げます。</p>
+
+        <div class="pv-total-box">
+          <span id="pv-total-label">御見積金額</span>
+          <strong id="pv-total-top">¥0</strong>
+          <span class="pv-tax-included">（税込）</span>
+        </div>
+
+        <table class="pv-items">
+          <thead>
+            <tr>
+              <th class="col-name">品名</th>
+              <th class="col-qty">数量</th>
+              <th class="col-unit">単位</th>
+              <th class="col-price">単価</th>
+              <th class="col-amount">金額</th>
+            </tr>
+          </thead>
+          <tbody id="pv-item-rows"></tbody>
+        </table>
+
+        <table class="pv-summary">
+          <tbody id="pv-summary-rows"></tbody>
+        </table>
+        <p id="pv-reduced-note" class="pv-small" hidden>※は軽減税率（8%）対象です。</p>
+
+        <div id="pv-bank-box" class="pv-box">
+          <h3>お振込先</h3>
+          <p id="pv-bank"></p>
+        </div>
+
+        <div id="pv-notes-box" class="pv-box">
+          <h3>備考</h3>
+          <p id="pv-notes"></p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- ===== 登録データ（品目・取引先）の編集画面 ===== -->
+  <dialog id="master-dialog" class="master-dialog" aria-labelledby="master-dialog-title">
+    <h2 id="master-dialog-title" class="dialog-title">登録データ</h2>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab is-active" role="tab" data-tab="products" aria-selected="true">品目</button>
+      <button type="button" class="tab" role="tab" data-tab="clients" aria-selected="false">取引先</button>
+    </div>
+
+    <div id="tab-products" class="tab-panel" role="tabpanel">
+      <p class="dialog-note">明細欄の「登録済みの品目から追加」で選べる品目です。単価は税抜で入力します。</p>
+      <table class="master-table">
+        <thead>
+          <tr><th>品名</th><th class="w-unit">単位</th><th class="w-price">単価</th><th class="w-rate">税率</th><th class="w-del"></th></tr>
+        </thead>
+        <tbody id="product-rows"></tbody>
+      </table>
+      <button type="button" id="add-product-button" class="btn btn-secondary">＋ 品目を追加</button>
+    </div>
+
+    <div id="tab-clients" class="tab-panel" role="tabpanel" hidden>
+      <p class="dialog-note">宛先欄の「登録済みの取引先から選ぶ」で選べる取引先です。担当者名は空欄でもかまいません。</p>
+      <table class="master-table">
+        <thead>
+          <tr><th>会社名</th><th>担当者名</th><th class="w-del"></th></tr>
+        </thead>
+        <tbody id="client-rows"></tbody>
+      </table>
+      <button type="button" id="add-client-button" class="btn btn-secondary">＋ 取引先を追加</button>
+    </div>
+
+    <p id="master-message" class="dialog-message" role="status"></p>
+
+    <div class="dialog-footer">
+      <button type="button" id="reset-master-button" class="btn btn-text">初期データに戻す</button>
+      <span class="spacer"></span>
+      <button type="button" id="cancel-master-button" class="btn btn-secondary">キャンセル</button>
+      <button type="button" id="save-master-button" class="btn btn-primary">保存</button>
+    </div>
+  </dialog>
+
+  <!-- 読み込む順番が大事：初期データ → 登録データの処理 → アプリ本体 -->
+  <script src="js/master-data.js"></script>
+  <script src="js/master.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
